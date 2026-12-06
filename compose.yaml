@@ -6,7 +6,7 @@ services:
       CHECK_INTERVAL: "60"
     volumes:
       - uptime-data:/data
-      - ./urls.txt:/app/urls.txt:ro
+      - ./urls.txt:/app/urls.txt:ro,z
     init: true
     restart: unless-stopped
 
