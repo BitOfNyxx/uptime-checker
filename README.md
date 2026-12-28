@@ -6,6 +6,14 @@ Checks a list of URLs and reports whether each site is up, with its status code 
 
 A learning project: it starts as a small Python script and grows into a containerised service with CI, Kubernetes and Terraform.
 
+## Run the published image
+
+```
+docker run --rm ghcr.io/bitofnyxx/uptime-checker:latest
+```
+
+This runs the checker on its own, without the status page. Each image is also tagged with the full ID of the commit it was built from.
+
 ## Run it with Docker Compose
 
 ```
@@ -47,11 +55,14 @@ uv run gunicorn --bind 0.0.0.0:8000 uptime_checker.web:app
 
 ## Checks
 
-Every pull request runs a GitHub Actions workflow (`.github/workflows/ci.yml`) with three jobs:
+Every pull request and every push to `main` runs a GitHub Actions workflow (`.github/workflows/ci.yml`):
 
 - **lint** runs `ruff check` and `ruff format --check`
 - **test** runs the pytest tests in `tests/`
 - **build** builds the Docker image, but only after lint and test pass
+- **publish** builds the image for `amd64` and `arm64` and pushes it to GitHub's container registry. It only runs on `main`, after build passes
+
+`main` is protected: changes need a pull request with lint, test and build passing.
 
 To run the same checks locally:
 
