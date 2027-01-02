@@ -27,7 +27,7 @@
     <tr>
       <td>{{ url }}</td>
       <td>
-        {% if error %}<span class="down">Down ({{ error }})</span>{% else %}<span class="up">Up</span>{% endif %}
+        {% if error %}<span class="down">Down ({{ error }})</span>{% elif status_code > 399 %}<span class="down">Down (HTTP: {{ status_code }})</span>{% else %}<span class="up">Up</span>{% endif %}
       </td>
       <td>{{ status_code or "" }}</td>
       <td>
