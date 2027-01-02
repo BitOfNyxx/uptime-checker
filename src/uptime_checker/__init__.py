@@ -41,9 +41,10 @@ def run_checks(connection: sqlite3.Connection) -> None:
                     print(f"The lookup of {url} failed due to an error. {error}")
                 continue
 
-            print(
-                f"The site, {url} returned status code {status_code} and took {time_elapsed * 1000:.0f} milliseconds to respond."
-            )
+            if time_elapsed is not None:
+                print(
+                    f"The site, {url} returned status code {status_code} and took {time_elapsed * 1000:.0f} milliseconds to respond."
+                )
     connection.commit()
 
 
